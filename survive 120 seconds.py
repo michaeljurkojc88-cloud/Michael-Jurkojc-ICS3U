@@ -466,17 +466,17 @@ while running:
 
         enemy2_x = 0
         enemy2_y = 0
-        enemy2_height = 100
-        enemy2_width = 100
+        enemy2_height = 75
+        enemy2_width = 75
         enemy2_speed = 5
-        enemy2_horispeed = 10
+        enemy2_horispeed = 15
         
-        enemy3_height = 100
-        enemy3_width = 100
+        enemy3_height = 75
+        enemy3_width = 75
         enemy3_x = 900
         enemy3_y = 0 
         enemy3_speed = 5
-        enemy3_horispeed = 10
+        enemy3_horispeed = 15
 
         bullet_width = 0
         bullet_height = 0
@@ -490,6 +490,38 @@ while running:
         player_x = 450
         player_y = 800
         speed = 12
+
+    if level == 6 and time == 40:
+        bullet_height = 10
+        bullet_width = 10
+        bullet2_height = 10
+        bullet2_width = 10
+        bullet2_active = True
+        bullet_active = True
+        enemy_bullet_speed = 20
+        enemy_bullet2_speed = 20
+        if enemy_size < 50:
+            enemy_size += 2
+
+        if enemy2_height > 25:
+            enemy2_height -= 5
+
+        if enemy3_height > 25:
+            enemy3_height -= 5
+
+        if enemy2_height > 25:
+            enemy2_width -= 5
+        
+        if enemy3_height > 25:
+            enemy3_width -= 5
+       
+        if enemy2_left == True:
+            enemy2_horispeed = 0
+        
+        if enemy3_right == True:
+            enemy3_horispeed = 0
+        
+
 
     
 
