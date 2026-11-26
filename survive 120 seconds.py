@@ -551,9 +551,9 @@ while running:
             enemy2_width += 5
 
     if level == 6 and time == 30:
-        bullet_height = 25
+        bullet_height = 150
         bullet_width = 25
-        bullet2_height = 25
+        bullet2_height = 150
         bullet2_width = 25
         bullet2_active = True
         bullet_active = True
@@ -569,16 +569,44 @@ while running:
         if enemy2_height < 200:
             enemy2_height += 5
 
-        if enemy3_height < 200:
-            enemy3_height += 5
+        if enemy3_height > 200:
+            enemy3_height -= 5
             
         if enemy2_width > 25:
             enemy2_width -= 5
 
         if enemy3_width > 25:
             enemy3_width -= 5
-        
-        
+
+    if level == 6 and time == 20:
+        bullet_height = 150
+        bullet_width = 25
+        bullet2_height = 150
+        bullet2_width = 25
+        bullet2_active = True
+        bullet_active = True
+        enemy_bullet_speed = 5
+        enemy_bullet2_speed = 5
+
+        enemy_speed = 5
+        enemy2_speed = 5
+        enemy2_horispeed = 10
+        enemy3_horispeed = 10
+        enemy3_speed = 5
+
+        if enemy2_height < 200:
+            enemy2_height += 5
+
+        if enemy3_height > 200:
+            enemy3_height -= 5
+            
+        if enemy2_width > 25:
+            enemy2_width -= 5
+
+        if enemy3_width > 25:
+            enemy3_width -= 5
+    
+    
         
 
 
