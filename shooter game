@@ -887,16 +887,13 @@ def main():
       if can_shoot and player.shoot_cooldown == 0:
         w_name = player.weapon.name
         if w_name == "Rocket Launcher":
-          bullet_speed = 65
+          bullet_speed = 40  # Rocket speed turned down to 40
           is_rocket = True
         elif w_name == "DMR":
           bullet_speed = 60
           is_rocket = False
-        elif w_name == "Minigun":
-          bullet_speed = 55
-          is_rocket = False
         else:
-          bullet_speed = 42
+          bullet_speed = 25
           is_rocket = False
 
         for i in range(player.weapon.pellet_count):
@@ -1016,7 +1013,7 @@ def main():
           if bw_name == "DMR":
             bot_bullet_speed = 60
           else:
-            bot_bullet_speed = 42
+            bot_bullet_speed = 25
 
           for i in range(bot.weapon.pellet_count):
             offset_angle = bot.angle
