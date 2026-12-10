@@ -73,8 +73,8 @@ bullet2_active = False
 bullet2_width = 15
 bullet2_height = 15
 
-time = 3
-level = 5
+time = 30
+level = 1
 win = False
 
 COUNTDOWN_EVENT = pygame.USEREVENT + 1
@@ -421,7 +421,7 @@ while running:
         enemy3_height += 0.5
 
     if time <= 0 and level == 4:
-        time = 3
+        time = 30
         level += 1
         enemy_x = 50
         enemy_y = 50
