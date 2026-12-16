@@ -1,5 +1,4 @@
 import pygame
-import random
 
 pygame.init()
 
@@ -24,9 +23,15 @@ BLACK = (0, 0, 0)
 GREY = (150, 150, 150)
 BROWN = (137, 81, 42)
 
+walls = [
+    pygame.Rect(200, 600, 250, 30),
+    pygame.Rect(600, 500, 250, 30),
+    pygame.Rect(1000, 600, 250, 30),
+]
+
 vel_y = 0
 gravity = 0.8
-jump_strength = -17.5
+jump_strength = -20
 on_ground = False
 
 ground = pygame.Rect(0, 820, 20000, 1000)
@@ -35,9 +40,8 @@ floor_y = ground.top
 
 player_width = 20
 player_height = 40
-player_x = 100
-player_y = floor_y - player_height
 speed = 15
+player_rect = pygame.Rect(100, floor_y - player_height, player_width, player_height)
 
 try:
     player_img = pygame.image.load("imagess.jpeg").convert_alpha()
@@ -65,42 +69,62 @@ while running:
 
     """
     ================================
-    Player movements and boundaries
+    Player movements and wall collisions
     ================================
     """
+    move_x = 0
     if keys[pygame.K_a] or keys[pygame.K_LEFT]:
-        player_x -= speed
+        move_x -= speed
     if keys[pygame.K_d] or keys[pygame.K_RIGHT]:
-        player_x += speed
+        move_x += speed
 
-    if player_x < 0:
-        player_x = 0
-    if player_x > SCREEN_WIDTH - player_width:
-        player_x = SCREEN_WIDTH - player_width
+    # 1. Move horizontally and resolve wall collisions
+    player_rect.x += move_x
+    if player_rect.left < 0:
+        player_rect.left = 0
+    if player_rect.right > SCREEN_WIDTH:
+        player_rect.right = SCREEN_WIDTH
 
-    # Gravity & vertical movement
+    for wall in walls:
+        if player_rect.colliderect(wall):
+            if move_x > 0:
+                player_rect.right = wall.left
+            elif move_x < 0:
+                player_rect.left = wall.right
+
+    # 2. Apply gravity, move vertically, and resolve wall/floor collisions
+    on_ground = False
     vel_y += gravity
-    player_y += vel_y
+    player_rect.y += vel_y
 
-    if player_y < 0:
-        player_y = 0
+    if player_rect.top < 0:
+        player_rect.top = 0
         vel_y = 0
 
-    # Floor collision using bottom of player sprite
-    player_bottom = player_y + player_height
-    if player_bottom >= floor_y:
-        player_y = floor_y - player_height
+    for wall in walls:
+        if player_rect.colliderect(wall):
+            if vel_y > 0:
+                player_rect.bottom = wall.top
+                vel_y = 0
+                on_ground = True
+            elif vel_y < 0:
+                player_rect.top = wall.bottom
+                vel_y = 0
+
+    if player_rect.bottom >= floor_y:
+        player_rect.bottom = floor_y
         vel_y = 0
         on_ground = True
-    else:
-        on_ground = False
 
     screen.fill((20, 20, 40))
 
     if player_img:
-        screen.blit(player_img, (player_x, player_y))
+        screen.blit(player_img, player_rect)
     else:
-        pygame.draw.rect(screen, GREEN, (player_x, player_y, player_width, player_height))
+        pygame.draw.rect(screen, GREEN, player_rect)
+
+    for wall in walls:
+        pygame.draw.rect(screen, BROWN, wall)
 
     pygame.draw.rect(screen, BROWN, ground)
     pygame.draw.rect(screen, GREEN, grass)
